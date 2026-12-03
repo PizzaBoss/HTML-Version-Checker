@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Version Checker</title>
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var saved = window.localStorage.getItem('html-version-checker-theme');
+          if (saved === 'light' || saved === 'night') {
+            theme = saved;
+          }
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.add('theme-init');
+      })();
+    </script>
+    <link rel="icon" href="./favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64x64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    
+    <script type="module" crossorigin src="./assets/index-dzzesWWi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B4RA3FxF.css">
+  </head>
+  <body>
+    <!-- Top Ambient Blurred Glow -->
+    <div class="ambient-glow" aria-hidden="true">
+      <div class="ambient-glow__orb"></div>
+    </div>
+
+    <!-- Sticky Translucent Header -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <div class="site-header__brand">
+          <img
+            class="site-header__icon"
+            src="./icon.png"
+            alt=""
+            aria-hidden="true"
+            width="28"
+            height="28"
+          />
+          <h1 class="site-header__title">HTML Versions Checker</h1>
+        </div>
+
+        <div class="site-header__actions">
+          <div
+            class="theme-switch"
+            role="radiogroup"
+            aria-label="Theme selection"
+            data-theme-state="light"
+          >
+            <button
+              type="button"
+              role="radio"
+              aria-checked="true"
+              tabindex="0"
+              data-theme-value="light"
+              class="theme-switch__option theme-switch__option--active"
+            >
+              <svg
+                class="theme-switch__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path
+                  d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                ></path>
+              </svg>
+              <span>Light</span>
+            </button>
+
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              tabindex="-1"
+              data-theme-value="night"
+              class="theme-switch__option"
+            >
+              <svg
+                class="theme-switch__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+              </svg>
+              <span>Night</span>
+            </button>
+          </div>
+
+          <a
+            class="source-link"
+            href="#source"
+            aria-label="GitHub source code"
+            title="GitHub source code"
+          >
+            <svg
+              class="source-link__icon"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              ></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Centered Hero -->
+      <section class="hero" aria-label="Current version">
+        <h2 class="hero__title">Current Version <span class="hero__version">v3.4.1</span></h2>
+      </section>
+
+      <!-- Release History Card -->
+      <section class="release-card" aria-label="Release history">
+        <!-- v3.4.1 (Expanded) -->
+        <article class="release-item">
+          <button
+            type="button"
+            class="release-item__toggle"
+            aria-expanded="true"
+            aria-controls="content-v341"
+          >
+            <div class="release-item__lead">
+              <span class="version-pill version-pill--current"><span class="status-dot" aria-hidden="true"></span>v3.4.1</span>
+              <span class="release-item__summary release-item__summary--current">Performance boost &amp; dynamic SSR hydration</span>
+            </div>
+            <div class="release-item__meta">
+              <span class="release-badge release-badge--major">Major</span>
+              <span class="release-item__date">2 days ago</span>
+              <span
+                class="release-item__chevron release-item__chevron--expanded material-symbols-outlined"
+                aria-hidden="true"
+              >expand_more</span>
+            </div>
+          </button>
+
+          <div class="release-panel" id="content-v341">
+            <div class="release-split">
+              <!-- Changed Files Sidebar -->
+              <div class="changed-files">
+                <div class="changed-files__header">
+                  <span class="changed-files__title">Changed Files (4)</span>
+                  <div class="diff-stats">
+                    <span class="diff-stat diff-stat--add">+82</span>
+                    <span class="diff-stat diff-stat--del">-8</span>
+                  </div>
+                </div>
+
+                <div class="changed-files__list">
+                  <button
+                    type="button"
+                    class="file-item file-item--active"
+                    aria-current="true"
+                  >
+                    <div class="file-item__info">
+                      <span
+                        class="file-item__icon material-symbols-outlined"
+                        aria-hidden="true"
+                      >code</span>
+                      <span class="file-item__name">index.html</span>
+                    </div>
+                    <div class="diff-stats">
+                      <span class="diff-stat diff-stat--add">+2</span>
+                      <span class="diff-stat diff-stat--del">-1</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="file-item">
+                    <div class="file-item__info">
+                      <span
+                        class="file-item__icon material-symbols-outlined"
+                        aria-hidden="true"
+                      >description</span>
+                      <span class="file-item__name">protocol.ts</span>
+                    </div>
+                    <div class="diff-stats">
+                      <span class="diff-stat diff-stat--add">+82</span>
+                      <span class="diff-stat diff-stat--del">-8</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="file-item">
+                    <div class="file-item__info">
+                      <span
+                        class="file-item__icon material-symbols-outlined"
+                        aria-hidden="true"
+                      >code</span>
+                      <span class="file-item__name">package.json</span>
+                    </div>
+                    <div class="diff-stats">
+                      <span class="diff-stat diff-stat--add">+82</span>
+                      <span class="diff-stat diff-stat--del">-8</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="file-item">
+                    <div class="file-item__info">
+                      <span
+                        class="file-item__icon material-symbols-outlined"
+                        aria-hidden="true"
+                      >check_circle</span>
+                      <span class="file-item__name">stream.test.ts</span>
+                    </div>
+                    <div class="diff-stats">
+                      <span class="diff-stat diff-stat--add">+82</span>
+                      <span class="diff-stat diff-stat--del">-8</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Code Diff Viewer -->
+              <div class="diff-viewer">
+                <div class="diff-viewer__header">
+                  <div class="diff-viewer__path">
+                    <span class="diff-viewer__dir">public/</span>
+                    <span class="diff-viewer__file">index.html</span>
+                  </div>
+                  <div class="diff-stats">
+                    <span class="diff-stat diff-stat--add">+2</span>
+                    <span class="diff-stat diff-stat--del">-1</span>
+                  </div>
+                </div>
+
+                <div class="diff-viewer__body">
+                  <div class="diff-line">
+                    <span class="diff-line__num">8</span>
+                    <span class="diff-line__num">8</span>
+                    <span class="diff-line__marker" aria-hidden="true">&nbsp;</span>
+                    <span class="diff-line__code">&lt;<span class="tok-tag">head</span>&gt;</span>
+                  </div>
+                  <div class="diff-line">
+                    <span class="diff-line__num">9</span>
+                    <span class="diff-line__num">9</span>
+                    <span class="diff-line__marker" aria-hidden="true">&nbsp;</span>
+                    <span class="diff-line__code">&lt;<span class="tok-tag">title</span>&gt;HTML Versions&lt;/<span class="tok-tag">title</span>&gt;</span>
+                  </div>
+                  <div class="diff-line">
+                    <span class="diff-line__num">10</span>
+                    <span class="diff-line__num">10</span>
+                    <span class="diff-line__marker" aria-hidden="true">&nbsp;</span>
+                    <span class="diff-line__code">&lt;/<span class="tok-tag">head</span>&gt;</span>
+                  </div>
+                  <div class="diff-line">
+                    <span class="diff-line__num">11</span>
+                    <span class="diff-line__num">11</span>
+                    <span class="diff-line__marker" aria-hidden="true">&nbsp;</span>
+                    <span class="diff-line__code">&lt;<span class="tok-tag">body</span> <span class="tok-attr">class</span>=<span class="tok-val">"bg-white"</span>&gt;</span>
+                  </div>
+                  <div class="diff-line diff-line--del">
+                    <span class="diff-line__num">12</span>
+                    <span class="diff-line__num diff-line__num--empty" aria-hidden="true">&nbsp;</span>
+                    <span class="diff-line__marker">-</span>
+                    <span class="diff-line__code">&lt;<span class="tok-tag">h1</span> <span class="tok-attr">class</span>=<span class="tok-val">"title"</span>&gt;Application Console&lt;/<span class="tok-tag">h1</span>&gt;</span>
+                  </div>
+                  <div class="diff-line diff-line--add">
+                    <span class="diff-line__num diff-line__num--empty" aria-hidden="true">&nbsp;</span>
+                    <span class="diff-line__num">12</span>
+                    <span class="diff-line__marker">+</span>
+                    <span class="diff-line__code">&lt;<span class="tok-tag">h1</span> <span class="tok-attr">class</span>=<span class="tok-val">"title font-bold"</span>&gt;Version Checker Dashboard&lt;/<span class="tok-tag">h1</span>&gt;</span>
+                  </div>
+                  <div class="diff-line diff-line--add">
+                    <span class="diff-line__num diff-line__num--empty" aria-hidden="true">&nbsp;</span>
+                    <span class="diff-line__num">13</span>
+                    <span class="diff-line__marker">+</span>
+                    <span class="diff-line__code">&lt;<span class="tok-tag">button</span> <span class="tok-attr">type</span>=<span class="tok-val">"button"</span> <span class="tok-attr">id</span>=<span class="tok-val">"sync-btn"</span>&gt;Sync Changes&lt;/<span class="tok-tag">button</span>&gt;</span>
+                  </div>
+                  <div class="diff-line">
+                    <span class="diff-line__num">13</span>
+                    <span class="diff-line__num">14</span>
+                    <span class="diff-line__marker" aria-hidden="true">&nbsp;</span>
+                    <span class="diff-line__code">&lt;/<span class="tok-tag">body</span>&gt;</span>
+                  </div>
+                  <div class="diff-line">
+                    <span class="diff-line__num">14</span>
+                    <span class="diff-line__num">15</span>
+                    <span class="diff-line__marker" aria-hidden="true">&nbsp;</span>
+                    <span class="diff-line__code">&lt;/<span class="tok-tag">html</span>&gt;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- v3.4.0 (Collapsed) -->
+        <article class="release-item">
+          <button
+            type="button"
+            class="release-item__toggle"
+            aria-expanded="false"
+            aria-controls="content-v340"
+          >
+            <div class="release-item__lead">
+              <span class="version-pill">v3.4.0</span>
+              <span class="release-item__summary">New streaming API architecture &amp; native TypeScript 5.5 support</span>
+            </div>
+            <div class="release-item__meta">
+              <span class="release-badge release-badge--minor">Minor</span>
+              <span class="release-item__date">Feb 18, 2025</span>
+              <span
+                class="release-item__chevron material-symbols-outlined"
+                aria-hidden="true"
+              >expand_more</span>
+            </div>
+          </button>
+
+          <div
+            class="release-panel release-panel--hidden"
+            id="content-v340"
+            hidden
+          >
+            <div class="release-notes">
+              <p class="release-notes__text">
+                Deprecated <code class="inline-code">renderToStringSync()</code> removed in favor of async chunked pipeline. Added zero-config TS 5.5 type narrowing utilities.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- v3.3.2 (Collapsed) -->
+        <article class="release-item">
+          <button
+            type="button"
+            class="release-item__toggle"
+            aria-expanded="false"
+            aria-controls="content-v332"
+          >
+            <div class="release-item__lead">
+              <span class="version-pill">v3.3.2</span>
+              <span class="release-item__summary">Hotfix for edge runtime cookie handling and token expiration</span>
+            </div>
+            <div class="release-item__meta">
+              <span class="release-badge release-badge--patch">Patch</span>
+              <span class="release-item__date">Jan 29, 2025</span>
+              <span
+                class="release-item__chevron material-symbols-outlined"
+                aria-hidden="true"
+              >expand_more</span>
+            </div>
+          </button>
+
+          <div
+            class="release-panel release-panel--hidden"
+            id="content-v332"
+            hidden
+          >
+            <div class="release-notes">
+              <p class="release-notes__text">
+                Resolved issue with <code class="inline-code">Set-Cookie</code> header serialization throwing on Cloudflare Workers edge nodes.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- v3.3.0 (Collapsed) -->
+        <article class="release-item">
+          <button
+            type="button"
+            class="release-item__toggle"
+            aria-expanded="false"
+            aria-controls="content-v330"
+          >
+            <div class="release-item__lead">
+              <span class="version-pill">v3.3.0</span>
+              <span class="release-item__summary">Added automated cache invalidation hook and retry backoff</span>
+            </div>
+            <div class="release-item__meta">
+              <span class="release-badge release-badge--minor">Minor</span>
+              <span class="release-item__date">Jan 12, 2025</span>
+              <span
+                class="release-item__chevron material-symbols-outlined"
+                aria-hidden="true"
+              >expand_more</span>
+            </div>
+          </button>
+
+          <div
+            class="release-panel release-panel--hidden"
+            id="content-v330"
+            hidden
+          >
+            <div class="release-notes">
+              <p class="release-notes__text">
+                Added exponential backoff algorithm option to the core query pipeline to avoid thundering-herd issues on congested origins.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- v3.2.0 (Collapsed Baseline) -->
+        <article class="release-item">
+          <button
+            type="button"
+            class="release-item__toggle"
+            aria-expanded="false"
+            aria-controls="content-v320"
+          >
+            <div class="release-item__lead">
+              <span class="version-pill version-pill--muted">v3.2.0</span>
+              <span class="release-item__summary release-item__summary--muted">Installed baseline version</span>
+            </div>
+            <div class="release-item__meta">
+              <span class="release-badge release-badge--baseline">Baseline</span>
+              <span class="release-item__date">Dec 20, 2024</span>
+              <span
+                class="release-item__chevron material-symbols-outlined"
+                aria-hidden="true"
+              >expand_more</span>
+            </div>
+          </button>
+
+          <div
+            class="release-panel release-panel--hidden"
+            id="content-v320"
+            hidden
+          >
+            <div class="release-notes">
+              <p class="release-notes__text">
+                Current project state. Your <code class="inline-code">package.json</code> currently pins <code class="inline-code">"@app/core-framework": "^3.2.0"</code>.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Minimal Bottom Footer -->
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>&copy; 2026 Version Checker</p>
+        <p class="site-footer__credit">Created by Wsieslaw Mackiewicz</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
