@@ -33,8 +33,8 @@
     />
 
     
-    <script type="module" crossorigin src="./assets/index-DAYISX7u.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bh6g_C0m.css">
+    <script type="module" crossorigin src="./assets/index-D4FW8zsw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bu2QkSsU.css">
   </head>
   <body>
     <!-- Top Ambient Blurred Glow -->
@@ -144,6 +144,27 @@
             aria-busy="true"
           >Loading…</span>
         </h2>
+        <div class="hero__date-range" data-commit-range role="group" aria-label="Commit history date range">
+          <label for="commit-range-from">From</label>
+          <span class="hero__date-field">
+            <input id="commit-range-from" class="hero__date-range-date" data-commit-range-from type="text"
+              placeholder="DD-MM-YYYY" autocomplete="off" aria-describedby="commit-range-error">
+            <span class="hero__date-picker-button">
+              <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+              <input class="hero__date-picker" data-commit-picker-from type="date" aria-label="Choose from date">
+            </span>
+          </span>
+          <label for="commit-range-to">to</label>
+          <span class="hero__date-field">
+            <input id="commit-range-to" class="hero__date-range-date" data-commit-range-to type="text"
+              placeholder="DD-MM-YYYY" autocomplete="off" aria-describedby="commit-range-error">
+            <span class="hero__date-picker-button">
+              <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+              <input class="hero__date-picker" data-commit-picker-to type="date" aria-label="Choose to date">
+            </span>
+          </span>
+        </div>
+        <p id="commit-range-error" class="hero__date-range-error" role="status" hidden></p>
       </section>
 
       <!-- Date-Grouped Commit History -->
@@ -314,6 +335,25 @@
         <p class="site-footer__credit">Created by Wsieslaw Mackiewicz</p>
       </div>
     </footer>
+
+    <dialog id="file-preview" class="file-preview" aria-label="File preview">
+      <header class="file-preview__header">
+        <div class="preview-switch" role="radiogroup" aria-label="File version">
+          <label class="preview-switch__option">
+            <input type="radio" name="preview-version" value="before" />
+            <span>Before</span>
+          </label>
+          <label class="preview-switch__option">
+            <input type="radio" name="preview-version" value="after" checked />
+            <span>After</span>
+          </label>
+        </div>
+        <form method="dialog">
+          <button class="file-preview__close" aria-label="Close preview" autofocus>×</button>
+        </form>
+      </header>
+      <div class="file-preview__body"></div>
+    </dialog>
 
   </body>
 </html>
